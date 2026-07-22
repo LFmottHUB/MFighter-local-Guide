@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía comunitaria para probar Mini Fighter en local: remake Python y cliente original con emulador local.">
+  <meta name="theme-color" content="#06375d">
+  <title>Mini Fighter Local Lab — Guía de instalación</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="top-strip">
+      <div class="container top-strip__inner">
+        <span>迷你格鬥 · 미니파이터 · MINI FIGHTER</span>
+        <span class="status-pill"><i></i> Guía comunitaria · actualización 22/07/2026</span>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <div class="container nav-inner">
+        <a class="brand" href="#inicio" aria-label="Mini Fighter Local Lab, inicio">
+          <span class="brand-burst" aria-hidden="true">MF</span>
+          <span>
+            <strong>LOCAL LAB</strong>
+            <small>Preservación y pruebas offline</small>
+          </span>
+        </a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+        <div class="nav-links" id="nav-links">
+          <a href="#decision">Elegir ruta</a>
+          <a href="#python">Remake Python</a>
+          <a href="#emulador">Emulador local</a>
+          <a href="#seguridad">Seguridad</a>
+          <a href="#fuentes">Fuentes</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero" id="inicio">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-orb orb-a" aria-hidden="true"></div>
+      <div class="hero-orb orb-b" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow">PROYECTO PERSONAL · WINDOWS · SIN SERVIDOR EXTERNO</p>
+          <h1>Mini Fighter<br><span>en tu propia PC</span></h1>
+          <p class="hero-lead">
+            Una guía práctica para probar dos alternativas: un remake abierto en Python
+            que puede ejecutarse en solitario y el cliente clásico conectado a un emulador
+            que vive únicamente en <code>127.0.0.1</code>.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#decision">Comenzar diagnóstico</a>
+            <a class="button button-ghost" href="#fuentes">Revisar fuentes</a>
+          </div>
+          <p class="hero-note">
+            Este sitio no incluye clientes, música, sprites, bases de datos ni ejecutables del juego.
+          </p>
+        </div>
+
+        <div class="hero-panel" role="img" aria-label="Panel ilustrativo de selección de ruta">
+          <div class="screen-head">
+            <span class="screen-light"></span>
+            <strong>LOCAL MODE SELECT</strong>
+            <span>01 / 02</span>
+          </div>
+          <div class="fighter-card fighter-card--blue">
+            <span class="fighter-number">01</span>
+            <div>
+              <strong>PYTHON REMAKE</strong>
+              <small>Más simple · realmente offline</small>
+            </div>
+            <span class="rank">A</span>
+          </div>
+          <div class="versus">VS</div>
+          <div class="fighter-card fighter-card--orange">
+            <span class="fighter-number">02</span>
+            <div>
+              <strong>CLIENTE CLÁSICO</strong>
+              <small>Más fiel · servidor local oculto</small>
+            </div>
+            <span class="rank">S</span>
+          </div>
+          <div class="screen-footer">
+            <span>INTERNET: NO REQUERIDO</span>
+            <span>PLATAFORMA: WINDOWS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main id="contenido">
+    <section class="section section-dark" id="decision">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">PASO 0 · DEFINE TU OBJETIVO</p>
+          <h2>¿Qué significa “jugar en local”?</h2>
+          <p>
+            Ambas opciones funcionan sin un servidor público. La diferencia es si aceptas
+            que el cliente clásico inicie procesos locales en segundo plano.
+          </p>
+        </div>
+
+        <div class="verdict">
+          <div class="verdict-icon">✓</div>
+          <div>
+            <strong>Sí es viable jugar en una sola PC.</strong>
+            <p>
+              La forma más fiel conserva el cliente y ejecuta un emulador local. La forma
+              más independiente usa un remake escrito desde cero y guarda su configuración
+              en archivos locales.
+            </p>
+          </div>
+        </div>
+
+        <div class="choice-grid">
+          <article class="choice-card choice-card--blue">
+            <span class="choice-tag">RECOMENDADO PARA EMPEZAR</span>
+            <h3>Ruta A · Remake Python</h3>
+            <p>Para probar una versión editable, aprender y reducir el proyecto a un arcade offline.</p>
+            <ul class="stat-list">
+              <li><span>Servidor obligatorio</span><strong>No, para jugar solo</strong></li>
+              <li><span>Base de datos</span><strong>No</strong></li>
+              <li><span>Fidelidad al original</span><strong>Media / WIP</strong></li>
+              <li><span>Dificultad inicial</span><strong>Baja–media</strong></li>
+            </ul>
+            <a href="#python" class="text-link">Ver instalación Python →</a>
+          </article>
+
+          <article class="choice-card choice-card--orange">
+            <span class="choice-tag">MAYOR FIDELIDAD</span>
+            <h3>Ruta B · Cliente + emulador</h3>
+            <p>Para conservar villa, tiendas, menús y sistemas del cliente clásico cuando estén emulados.</p>
+            <ul class="stat-list">
+              <li><span>Servidor obligatorio</span><strong>Sí, pero local</strong></li>
+              <li><span>Base de datos</span><strong>MySQL / MariaDB</strong></li>
+              <li><span>Fidelidad al original</span><strong>Alta</strong></li>
+              <li><span>Dificultad inicial</span><strong>Media–alta</strong></li>
+            </ul>
+            <a href="#emulador" class="text-link">Ver instalación del emulador →</a>
+          </article>
+        </div>
+
+        <div class="comparison-wrap" aria-label="Comparación de alternativas">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Criterio</th>
+                <th>Remake Python</th>
+                <th>Cliente + emulador local</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Internet durante el juego</td><td>No</td><td>No</td></tr>
+              <tr><td>Cliente original</td><td>No</td><td>Sí</td></tr>
+              <tr><td>Ejecutable único ahora mismo</td><td>No; puede empaquetarse</td><td>No; puede automatizarse con launcher</td></tr>
+              <tr><td>Editar personajes y reglas</td><td>Directo en Python/JSON</td><td>Más complejo; cliente, servidor y DAT</td></tr>
+              <tr><td>Estado confirmado</td><td>WIP; pocos personajes configurados</td><td>Emulador/repack comunitario, no servidor oficial</td></tr>
+              <tr><td>Mejor uso</td><td>Arcade offline y aprendizaje</td><td>Preservación visual y exploración del cliente</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="python">
+      <div class="container">
+        <div class="route-heading route-heading--blue">
+          <span class="route-index">01</span>
+          <div>
+            <p class="eyebrow">RUTA A</p>
+            <h2>Remake abierto en Python</h2>
+            <p>
+              Proyecto comunitario escrito con Python 3.12 y Arcade 3.3.3. Según su autor,
+              el modo individual se inicia con <code>src/main.py</code>; el servidor propio
+              solo se abre para experimentar con multijugador.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-banner info-banner--warning">
+          <strong>Estado del proyecto:</strong>
+          está en desarrollo. La publicación del 22 de junio de 2026 menciona como personajes
+          plenamente configurados a Marshall, Hellga, Hikaru y Elley; otros recursos existen,
+          pero aún requieren configuración y código.
+        </div>
+
+        <div class="requirements">
+          <h3>Requisitos</h3>
+          <div class="requirements-grid">
+            <div><span>SO</span><strong>Windows 10/11 de 64 bits</strong></div>
+            <div><span>Python</span><strong>3.12.x con instalador para Windows</strong></div>
+            <div><span>Librería</span><strong>Arcade 3.3.3 o compatible</strong></div>
+            <div><span>Editor</span><strong>VS Code, PyCharm o IDLE</strong></div>
+            <div><span>Espacio</span><strong>Depende del paquete y sus assets</strong></div>
+            <div><span>Cuenta</span><strong>RaGEZONE para ver adjuntos protegidos</strong></div>
+          </div>
+        </div>
+
+        <div class="steps-layout">
+          <aside class="step-nav" aria-label="Índice de instalación Python">
+            <strong>Instalación</strong>
+            <a href="#py-1">1. Preparar carpeta</a>
+            <a href="#py-2">2. Instalar Python</a>
+            <a href="#py-3">3. Crear entorno</a>
+            <a href="#py-4">4. Instalar Arcade</a>
+            <a href="#py-5">5. Ejecutar el juego</a>
+            <a href="#py-6">6. Explorar assets</a>
+            <a href="#py-7">7. Crear un .exe</a>
+          </aside>
+
+          <div class="steps">
+            <article class="step" id="py-1">
+              <span class="step-number">01</span>
+              <div>
+                <h3>Obtén el proyecto desde el hilo comunitario</h3>
+                <p>
+                  Visita la página 3 del hilo de RaGEZONE y localiza la publicación de
+                  <strong>kidsleevn</strong> del 22 de junio de 2026. Algunos adjuntos o
+                  enlaces solo aparecen al iniciar sesión.
+                </p>
+                <p class="fact-note">
+                  No descargues un paquete re-subido por terceros si no puedes identificar
+                  su procedencia. Esta guía enlaza al hilo, no replica archivos.
+                </p>
+                <a class="source-button" href="https://forum.ragezone.com/threads/mini-fighter-season-3-files-db-client-tools.1156160/page-3" target="_blank" rel="noopener noreferrer">Abrir RaGEZONE · página 3</a>
+              </div>
+            </article>
+
+            <article class="step" id="py-2">
+              <span class="step-number">02</span>
+              <div>
+                <h3>Instala Python 3.12 para Windows</h3>
+                <p>
+                  Usa un instalador oficial de Python 3.12 para Windows. La rama 3.12 ya se
+                  encuentra en mantenimiento de seguridad; las versiones posteriores a
+                  3.12.10 pueden no ofrecer instalador binario, por lo que conviene usar una
+                  versión 3.12.x que sí tenga instalador de 64 bits.
+                </p>
+                <ol>
+                  <li>Ejecuta el instalador.</li>
+                  <li>Marca <strong>Add Python.exe to PATH</strong>.</li>
+                  <li>Completa la instalación y abre PowerShell.</li>
+                </ol>
+                <div class="code-block">
+                  <div class="code-head"><span>PowerShell · comprobar instalación</span><button class="copy-button">Copiar</button></div>
+                  <pre><code>python --version
+python -m pip --version</code></pre>
+                </div>
+                <a class="source-button" href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener noreferrer">Descargas oficiales de Python</a>
+              </div>
+            </article>
+
+            <article class="step" id="py-3">
+              <span class="step-number">03</span>
+              <div>
+                <h3>Crea un entorno virtual</h3>
+                <p>
+                  Extrae el proyecto en una ruta corta y sin caracteres extraños, por ejemplo
+                  <code>C:\Juegos\MiniFighterPython</code>. Abre PowerShell dentro de esa carpeta.
+                </p>
+                <div class="code-block">
+                  <div class="code-head"><span>PowerShell</span><button class="copy-button">Copiar</button></div>
+                  <pre><code>cd C:\Juegos\MiniFighterPython
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip</code></pre>
+                </div>
+                <details>
+                  <summary>PowerShell bloquea Activate.ps1</summary>
+                  <p>Permite scripts solo para tu usuario y vuelve a activar el entorno:</p>
+                  <div class="code-block">
+                    <div class="code-head"><span>PowerShell</span><button class="copy-button">Copiar</button></div>
+                    <pre><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+.\.venv\Scripts\Activate.ps1</code></pre>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <article class="step" id="py-4">
+              <span class="step-number">04</span>
+              <div>
+                <h3>Instala Arcade y dependencias</h3>
+                <p>
+                  El autor menciona Arcade 3.3.3. Empieza con esa versión para reducir
+                  diferencias; si el proyecto trae <code>requirements.txt</code>, úsalo primero.
+                </p>
+                <div class="code-block">
+                  <div class="code-head"><span>Opción recomendada</span><button class="copy-button">Copiar</button></div>
+                  <pre><code>python -m pip install arcade==3.3.3</code></pre>
+                </div>
+                <div class="code-block">
+                  <div class="code-head"><span>Si existe requirements.txt</span><button class="copy-button">Copiar</button></div>
+                  <pre><code>python -m pip install -r requirements.txt</code></pre>
+                </div>
+                <div class="code-block">
+                  <div class="code-head"><span>Prueba rápida de Arcade</span><button class="copy-button">Copiar</button></div>
+                  <pre><code>python -m arcade.examples.sprite_explosion_bitmapped</code></pre>
+                </div>
+                <a class="source-button" href="https://api.arcade.academy/en/3.3.3/get_started/install.html" target="_blank" rel="noopener noreferrer">Documentación oficial de Arcade</a>
+              </div>
+            </article>
+
+            <article class="step" id="py-5">
+              <span class="step-number">05</span>
+              <div>
+                <h3>Ejecuta el modo individual</h3>
+                <p>Desde la raíz del proyecto, prueba primero la ruta indicada por su autor:</p>
+                <div class="code-block">
+                  <div class="code-head"><span>Modo individual</span><button class="copy-button">Copiar</button></div>
+                  <pre><code>python src\main.py</code></pre>
+                </div>
+                <p>Solo para probar las funciones multijugador, abre dos terminales:</p>
+                <div class="code-block">
+                  <div class="code-head"><span>Terminal 1 · servidor del remake</span><button class="copy-button">Copiar</button></div>
+                  <pre><code>python server\server.py</code></pre>
+                </div>
+                <div class="code-block">
+                  <div class="code-head"><span>Terminal 2 · cliente</span><button class="copy-button">Copiar</button></div>
+                  <pre><code>python src\main.py</code></pre>
+                </div>
+                <p class="fact-note">
+                  El nombre o ubicación exactos de <code>server.py</code> podrían cambiar entre
+                  revisiones. Confirma la estructura del paquete descargado.
+                </p>
+              </div>
+            </article>
+
+            <article class="step" id="py-6">
+              <span class="step-number">06</span>
+              <div>
+                <h3>Explora recursos y configuración</h3>
+                <p>La publicación identifica estas rutas:</p>
+                <div class="tree">
+                  <code>assets/</code>
+                  <code>assets/mfo_data/</code>
+                  <code>assets/data/*.json</code>
+                  <code>AllInOneMFOToolbox/260519/AllInOneMFOToolbox.py</code>
+                </div>
+                <p>
+                  La herramienta comunitaria declara soporte para visualizar o transformar
+                  recursos como <code>.SPR</code>, <code>.ARK</code>, <code>.SM</code> y
+                  <code>.DAT</code>. Trabaja siempre sobre una copia.
+                </p>
+                <div class="code-block">
+                  <div class="code-head"><span>Ejecutar la herramienta</span><button class="copy-button">Copiar</button></div>
+                  <pre><code>python AllInOneMFOToolbox\260519\AllInOneMFOToolbox.py</code></pre>
+                </div>
+              </div>
+            </article>
+
+            <article class="step" id="py-7">
+              <span class="step-number">07</span>
+              <div>
+                <h3>Empaqueta una futura versión como .exe</h3>
+                <p>
+                  Hazlo solo después de lograr que el proyecto funcione desde Python. Para
+                  juegos con muchos assets, <code>--onedir</code> suele ser más fácil de
+                  depurar que <code>--onefile</code>.
+                </p>
+                <div class="code-block">
+                  <div class="code-head"><span>Instalar y compilar</span><button class="copy-button">Copiar</button></div>
+                  <pre><code>python -m pip install pyinstaller
+pyinstaller --onedir --windowed --name MiniFighterOffline src\main.py</code></pre>
+                </div>
+                <p>
+                  El resultado aparecerá en <code>dist\MiniFighterOffline\</code>. Es probable
+                  que necesites un archivo <code>.spec</code> para incluir carpetas de recursos.
+                </p>
+                <a class="source-button" href="https://pyinstaller.org/en/stable/usage.html" target="_blank" rel="noopener noreferrer">Documentación oficial de PyInstaller</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="checklist-card" data-checklist="python">
+          <div>
+            <p class="eyebrow">CHECKPOINT</p>
+            <h3>Lista de verificación · Remake Python</h3>
+          </div>
+          <label><input type="checkbox"> Descargué el paquete desde el hilo original</label>
+          <label><input type="checkbox"> Lo analicé antes de abrirlo</label>
+          <label><input type="checkbox"> Instalé Python 3.12 y marqué PATH</label>
+          <label><input type="checkbox"> Creé y activé <code>.venv</code></label>
+          <label><input type="checkbox"> Instalé Arcade sin errores</label>
+          <label><input type="checkbox"> Ejecuté <code>src\main.py</code></label>
+          <button class="reset-checklist">Restablecer lista</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ink" id="emulador">
+      <div class="container">
+        <div class="route-heading route-heading--orange">
+          <span class="route-index">02</span>
+          <div>
+            <p class="eyebrow">RUTA B</p>
+            <h2>Cliente clásico + emulador local</h2>
+            <p>
+              Mantiene la arquitectura cliente-servidor, pero todos los componentes viven
+              en tu PC. El cliente apunta a <code>127.0.0.1</code>, por lo que no necesita
+              un servidor público ni abrir puertos del router.
+            </p>
+          </div>
+        </div>
+
+        <div class="architecture" aria-label="Arquitectura de la ruta con emulador">
+          <div><span>1</span><strong>MFStart.exe</strong><small>Launcher local</small></div>
+          <b>→</b>
+          <div><span>2</span><strong>Cliente coreano</strong><small>Interfaz y recursos</small></div>
+          <b>→</b>
+          <div><span>3</span><strong>Server_MF</strong><small>Emulador en 127.0.0.1</small></div>
+          <b>→</b>
+          <div><span>4</span><strong>MariaDB / MySQL</strong><small>Progreso y objetos</small></div>
+        </div>
+
+        <div class="info-banner info-banner--danger">
+          <strong>No es un “servidor oficial filtrado” verificado.</strong>
+          El hilo lo presenta como un emulador comunitario y un repack. Puede tener funciones
+          incompletas, errores o archivos binarios que requieren revisión independiente.
+        </div>
+
+        <div class="requirements requirements--dark">
+          <h3>Requisitos</h3>
+          <div class="requirements-grid">
+            <div><span>SO</span><strong>Windows 10/11, preferible VM</strong></div>
+            <div><span>BD</span><strong>MariaDB o MySQL</strong></div>
+            <div><span>Paquete</span><strong>Repack publicado el 01/07/2026</strong></div>
+            <div><span>Red</span><strong>Solo 127.0.0.1</strong></div>
+            <div><span>Monitor</span><strong>Probar con una sola pantalla</strong></div>
+            <div><span>Cuenta web</span><strong>RaGEZONE para adjuntos/enlaces</strong></div>
+          </div>
+        </div>
+
+        <div class="steps-layout steps-layout--dark">
+          <aside class="step-nav" aria-label="Índice de instalación del emulador">
+            <strong>Instalación</strong>
+            <a href="#emu-1">1. Crear VM</a>
+            <a href="#emu-2">2. Obtener repack</a>
+            <a href="#emu-3">3. Instalar MariaDB</a>
+            <a href="#emu-4">4. Importar SQL</a>
+            <a href="#emu-5">5. Configurar Server_MF</a>
+            <a href="#emu-6">6. Configurar MFStart</a>
+            <a href="#emu-7">7. Iniciar y probar</a>
+            <a href="#emu-8">8. Automatizar</a>
+          </aside>
+
+          <div class="steps">
+            <article class="step" id="emu-1">
+              <span class="step-number">01</span>
+              <div>
+                <h3>Prepara una máquina virtual</h3>
+                <p>
+                  Usa Windows en VirtualBox, VMware o Windows Sandbox cuando sea posible.
+                  Crea una instantánea antes de instalar la base de datos o ejecutar DLL/EXE.
+                </p>
+                <ul>
+                  <li>Red NAT o desactivada durante el primer análisis.</li>
+                  <li>Sin carpetas compartidas con documentos personales.</li>
+                  <li>Sin credenciales personales ni contraseñas reutilizadas.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="step" id="emu-2">
+              <span class="step-number">02</span>
+              <div>
+                <h3>Localiza el repack correcto</h3>
+                <p>
+                  En la página 4 de RaGEZONE, busca la publicación de <strong>pkdor</strong>
+                  del 1 de julio de 2026. El autor declara que el paquete incluye:
+                </p>
+                <ul>
+                  <li>Emulador y código fuente compilable.</li>
+                  <li>Cliente coreano limpio y parche para clientes compatibles.</li>
+                  <li>Conector actualizado para MySQL/MariaDB.</li>
+                  <li><code>MFStart</code> con código fuente y configuración por INI.</li>
+                  <li>DLL wrapper opcionales para problemas de FPS.</li>
+                </ul>
+                <a class="source-button" href="https://forum.ragezone.com/threads/mini-fighter-season-3-files-db-client-tools.1156160/page-4" target="_blank" rel="noopener noreferrer">Abrir RaGEZONE · página 4</a>
+              </div>
+            </article>
+
+            <article class="step" id="emu-3">
+              <span class="step-number">03</span>
+              <div>
+                <h3>Instala MariaDB en la VM</h3>
+                <ol>
+                  <li>Descarga el instalador MSI desde la web oficial.</li>
+                  <li>Define una contraseña exclusiva para esta prueba.</li>
+                  <li>Instala la instancia solo en la VM.</li>
+                  <li>No expongas el puerto 3306 a la red pública.</li>
+                </ol>
+                <a class="source-button" href="https://mariadb.com/downloads/" target="_blank" rel="noopener noreferrer">Descargar MariaDB</a>
+                <a class="source-button source-button--secondary" href="https://mariadb.com/docs/server/server-management/install-and-upgrade-mariadb/installing-mariadb/binary-packages/installing-mariadb-msi-packages-on-windows" target="_blank" rel="noopener noreferrer">Guía oficial MSI para Windows</a>
+              </div>
+            </article>
+
+            <article class="step" id="emu-4">
+              <span class="step-number">04</span>
+              <div>
+                <h3>Importa la base de datos incluida</h3>
+                <p>
+                  El nombre exacto del archivo SQL y de la base puede variar. Revisa primero
+                  <code>config.ini</code> y la documentación incluida en el paquete.
+                </p>
+                <div class="code-block code-block--light">
+                  <div class="code-head"><span>Ejemplo genérico · no adivines el nombre real</span><button class="copy-button">Copiar</button></div>
+                  <pre><code>mariadb -u root -p
+CREATE DATABASE minifighter CHARACTER SET utf8mb4;
+exit
+mariadb -u root -p minifighter &lt; ruta\database.sql</code></pre>
+                </div>
+                <p class="fact-note">
+                  El hilo propone dos inserciones para corregir índices de objetos y cartas.
+                  Úsalas únicamente si esas tablas existen y el error coincide.
+                </p>
+                <div class="code-block code-block--light">
+                  <div class="code-head"><span>Corrección publicada en el hilo</span><button class="copy-button">Copiar</button></div>
+                  <pre><code>INSERT INTO iteminfoindex (ItemIndex) VALUES (0);
+INSERT INTO carddataindex (CardIndex) VALUES (0);</code></pre>
+                </div>
+              </div>
+            </article>
+
+            <article class="step" id="emu-5">
+              <span class="step-number">05</span>
+              <div>
+                <h3>Configura el servidor</h3>
+                <p>
+                  Abre <code>Server_MF\config.ini</code>. Introduce el host local, puerto,
+                  usuario, contraseña y base de datos reales del paquete. No copies valores
+                  de ejemplo sin contrastarlos.
+                </p>
+                <div class="code-block code-block--light">
+                  <div class="code-head"><span>Plantilla conceptual</span><button class="copy-button">Copiar</button></div>
+                  <pre><code>[Server]
+ServerIP=127.0.0.1
+
+[Database]
+Host=127.0.0.1
+Port=3306
+User=mf_local
+Password=CAMBIAR_ESTA_CLAVE
+Database=minifighter</code></pre>
+                </div>
+                <p>
+                  La estructura exacta y los nombres de las claves dependen del INI incluido.
+                  Conserva una copia antes de modificarlo.
+                </p>
+              </div>
+            </article>
+
+            <article class="step" id="emu-6">
+              <span class="step-number">06</span>
+              <div>
+                <h3>Configura el launcher</h3>
+                <p>El autor indica que <code>Client\MFStart.ini</code> usa localhost por defecto:</p>
+                <div class="code-block code-block--light">
+                  <div class="code-head"><span>Client\MFStart.ini</span><button class="copy-button">Copiar</button></div>
+                  <pre><code>ServerIP=127.0.0.1</code></pre>
+                </div>
+                <p>
+                  Mantener esa dirección evita depender de Internet. No cambies a tu IP pública
+                  ni abras puertos para esta prueba personal.
+                </p>
+              </div>
+            </article>
+
+            <article class="step" id="emu-7">
+              <span class="step-number">07</span>
+              <div>
+                <h3>Inicia los componentes en orden</h3>
+                <ol>
+                  <li>Comprueba que MariaDB esté iniciado.</li>
+                  <li>Ejecuta el servidor desde <code>Server_MF</code>.</li>
+                  <li>Espera un mensaje de conexión correcta a la base.</li>
+                  <li>Ejecuta <code>Client\MFStart.exe</code>.</li>
+                  <li>Usa solo la cuenta de prueba descrita en la publicación y cambia sus credenciales.</li>
+                </ol>
+                <p class="fact-note">
+                  La publicación menciona problemas de rendimiento con múltiples monitores.
+                  Para la primera prueba, usa únicamente la pantalla principal.
+                </p>
+              </div>
+            </article>
+
+            <article class="step" id="emu-8">
+              <span class="step-number">08</span>
+              <div>
+                <h3>Después: crea un launcher local de un clic</h3>
+                <p>
+                  Cuando el proceso manual sea estable, un script propio puede iniciar
+                  MariaDB, esperar al emulador, abrir MFStart y cerrar procesos al salir.
+                  No lo hagas antes de validar cada componente por separado.
+                </p>
+                <div class="launcher-flow">
+                  <span>Doble clic</span><i>→</i><span>BD local</span><i>→</i><span>Server_MF</span><i>→</i><span>MFStart</span><i>→</i><span>Juego</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="checklist-card checklist-card--dark" data-checklist="emulator">
+          <div>
+            <p class="eyebrow">CHECKPOINT</p>
+            <h3>Lista de verificación · Emulador local</h3>
+          </div>
+          <label><input type="checkbox"> Preparé una VM y una instantánea</label>
+          <label><input type="checkbox"> Analicé ZIP, EXE y DLL</label>
+          <label><input type="checkbox"> Instalé MariaDB solo en la VM</label>
+          <label><input type="checkbox"> Importé la base sin errores</label>
+          <label><input type="checkbox"> Server_MF conecta con la base</label>
+          <label><input type="checkbox"> MFStart apunta a 127.0.0.1</label>
+          <label><input type="checkbox"> El cliente llega al login o a la villa</label>
+          <button class="reset-checklist">Restablecer lista</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="problemas">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">DIAGNÓSTICO</p>
+          <h2>Problemas frecuentes</h2>
+          <p>Empieza por el mensaje exacto y cambia una sola cosa cada vez.</p>
+        </div>
+
+        <div class="faq-grid">
+          <details>
+            <summary><span>Python no se reconoce como comando</span></summary>
+            <p>Reinstala Python marcando PATH o usa el lanzador <code>py</code>: <code>py -3.12 --version</code>.</p>
+          </details>
+          <details>
+            <summary><span>No module named arcade</span></summary>
+            <p>Activa el mismo entorno virtual desde el que ejecutarás el juego y usa <code>python -m pip install arcade==3.3.3</code>.</p>
+          </details>
+          <details>
+            <summary><span>Falta una imagen, sonido o archivo JSON</span></summary>
+            <p>Ejecuta desde la raíz del proyecto. Comprueba que no moviste <code>src</code> sin las carpetas <code>assets</code>.</p>
+          </details>
+          <details>
+            <summary><span>El servidor no conecta a MariaDB</span></summary>
+            <p>Verifica servicio iniciado, host 127.0.0.1, puerto, nombre de la base, usuario y contraseña en <code>config.ini</code>.</p>
+          </details>
+          <details>
+            <summary><span>El cliente se queda intentando conectar</span></summary>
+            <p>Confirma que Server_MF está escuchando y que <code>MFStart.ini</code> apunta a 127.0.0.1. Revisa el firewall dentro de la VM.</p>
+          </details>
+          <details>
+            <summary><span>FPS bajo o cursor extraño</span></summary>
+            <p>Prueba una sola pantalla y las correcciones incluidas por el autor, pero analiza primero cualquier DLL wrapper.</p>
+          </details>
+          <details>
+            <summary><span>Los objetos o cartas fallan</span></summary>
+            <p>Revisa logs y esquema. Las inserciones publicadas sirven solo cuando faltan los registros iniciales de las tablas indicadas.</p>
+          </details>
+          <details>
+            <summary><span>¿Puedo convertir el cliente original en serverless?</span></summary>
+            <p>En teoría sí, pero exigiría sustituir autenticación, inventario, progreso, salas y protocolos. Es mucho menos realista que mantener un emulador local invisible.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-safety" id="seguridad">
+      <div class="container">
+        <div class="section-heading section-heading--light">
+          <p class="eyebrow">ANTES DE EJECUTAR</p>
+          <h2>Seguridad y límites legales</h2>
+        </div>
+
+        <div class="safety-grid">
+          <article>
+            <span class="safety-icon">01</span>
+            <h3>Aísla</h3>
+            <p>Prueba ejecutables desconocidos en una VM, con instantánea y sin documentos personales.</p>
+          </article>
+          <article>
+            <span class="safety-icon">02</span>
+            <h3>Analiza</h3>
+            <p>Escanea archivos con Defender y un servicio multiengine. Un resultado limpio no garantiza seguridad.</p>
+          </article>
+          <article>
+            <span class="safety-icon">03</span>
+            <h3>No publiques puertos</h3>
+            <p>Usa 127.0.0.1. No configures port forwarding ni DMZ para una prueba individual.</p>
+          </article>
+          <article>
+            <span class="safety-icon">04</span>
+            <h3>No redistribuyas assets</h3>
+            <p>El cliente, música, sprites, marcas y código propietario pueden seguir protegidos por derechos de autor.</p>
+          </article>
+        </div>
+
+        <div class="legal-note">
+          <strong>Alcance de esta web</strong>
+          <p>
+            Es documentación técnica y de preservación. No aloja archivos del juego, no
+            garantiza la seguridad de paquetes comunitarios y no autoriza operar un servidor
+            público ni redistribuir contenido propietario. Conserva pruebas de procedencia y
+            respeta las licencias del código comunitario.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="fuentes">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">ENLACES VERIFICADOS</p>
+          <h2>Fuentes y recursos</h2>
+          <p>
+            Los filtros ayudan a separar comunidad, documentación oficial y material histórico.
+            Algunos adjuntos de foros requieren registro.
+          </p>
+        </div>
+
+        <div class="source-filters" role="group" aria-label="Filtrar fuentes">
+          <button class="filter-button active" data-filter="all">Todas</button>
+          <button class="filter-button" data-filter="community">Comunidad</button>
+          <button class="filter-button" data-filter="official">Documentación oficial</button>
+          <button class="filter-button" data-filter="history">Historia / referencia</button>
+        </div>
+
+        <div class="sources-grid">
+          <article class="source-card" data-category="community">
+            <span class="source-type">COMUNIDAD · INGLÉS</span>
+            <h3>RaGEZONE · hilo principal</h3>
+            <p>Archivos Season 3, cliente, DB, herramientas y conversación histórica desde 2018.</p>
+            <a href="https://forum.ragezone.com/threads/mini-fighter-season-3-files-db-client-tools.1156160/" target="_blank" rel="noopener noreferrer">Visitar fuente ↗</a>
+          </article>
+          <article class="source-card" data-category="community">
+            <span class="source-type">COMUNIDAD · INGLÉS · 22/06/2026</span>
+            <h3>Remake Python y guía de ejecución</h3>
+            <p>Publicación con Python 3.12, Arcade 3.3.3, <code>src/main.py</code>, assets y toolbox.</p>
+            <a href="https://forum.ragezone.com/threads/mini-fighter-season-3-files-db-client-tools.1156160/page-3" target="_blank" rel="noopener noreferrer">Visitar página 3 ↗</a>
+          </article>
+          <article class="source-card" data-category="community">
+            <span class="source-type">COMUNIDAD · INGLÉS · 01/07/2026</span>
+            <h3>Repack del emulador local</h3>
+            <p>MariaDB/MySQL, config.ini, MFStart.ini, cliente coreano y correcciones publicadas.</p>
+            <a href="https://forum.ragezone.com/threads/mini-fighter-season-3-files-db-client-tools.1156160/page-4" target="_blank" rel="noopener noreferrer">Visitar página 4 ↗</a>
+          </article>
+          <article class="source-card" data-category="community">
+            <span class="source-type">COMUNIDAD · COREANO · 2023</span>
+            <h3>GameZone · paquete Season 2</h3>
+            <p>Entrada coreana que lista un ZIP de servidor de 119,23 MB y video de construcción.</p>
+            <a href="https://gamezone.live/board_MsnU09/13371520" target="_blank" rel="noopener noreferrer">Visitar fuente ↗</a>
+          </article>
+          <article class="source-card" data-category="community">
+            <span class="source-type">COMUNIDAD · COREANO</span>
+            <h3>GameZone · tutorial Season 2</h3>
+            <p>Publicación titulada “método de construcción del servidor” grabado por el autor.</p>
+            <a href="https://gamezone.live/board_MsnU09/9277787" target="_blank" rel="noopener noreferrer">Visitar fuente ↗</a>
+          </article>
+          <article class="source-card" data-category="community">
+            <span class="source-type">VIDEO · CHINO TRADICIONAL</span>
+            <h3>Prueba de servidor individual</h3>
+            <p>Video “迷你格鬥online 單機服測試”, evidencia de juego local con servidor en una PC.</p>
+            <a href="https://www.youtube.com/watch?v=UuPcj5eXQ0U" target="_blank" rel="noopener noreferrer">Ver video ↗</a>
+          </article>
+          <article class="source-card" data-category="official">
+            <span class="source-type">OFICIAL · PYTHON</span>
+            <h3>Python para Windows</h3>
+            <p>Instaladores oficiales. Usa una versión 3.12.x compatible con el proyecto.</p>
+            <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener noreferrer">Abrir documentación ↗</a>
+          </article>
+          <article class="source-card" data-category="official">
+            <span class="source-type">OFICIAL · ARCADE 3.3.3</span>
+            <h3>Instalación de Python Arcade</h3>
+            <p>Requisitos, PATH, instalación con pip y ejemplo para comprobar el motor.</p>
+            <a href="https://api.arcade.academy/en/3.3.3/get_started/install.html" target="_blank" rel="noopener noreferrer">Abrir documentación ↗</a>
+          </article>
+          <article class="source-card" data-category="official">
+            <span class="source-type">OFICIAL · PYINSTALLER</span>
+            <h3>Empaquetar aplicaciones Python</h3>
+            <p>Opciones <code>onedir</code>, <code>onefile</code>, recursos y compilación por plataforma.</p>
+            <a href="https://pyinstaller.org/en/stable/usage.html" target="_blank" rel="noopener noreferrer">Abrir documentación ↗</a>
+          </article>
+          <article class="source-card" data-category="official">
+            <span class="source-type">OFICIAL · MARIADB</span>
+            <h3>Instalación MSI en Windows</h3>
+            <p>Documentación del servidor MariaDB y creación de una instancia de Windows.</p>
+            <a href="https://mariadb.com/docs/server/server-management/install-and-upgrade-mariadb/installing-mariadb/binary-packages/installing-mariadb-msi-packages-on-windows" target="_blank" rel="noopener noreferrer">Abrir documentación ↗</a>
+          </article>
+          <article class="source-card" data-category="history">
+            <span class="source-type">REFERENCIA · CHINO TRADICIONAL</span>
+            <h3>Bahamut · ficha de 迷你格鬥 Online</h3>
+            <p>Descripción del estilo 2D, escenarios laterales y sistema de cartas de personajes.</p>
+            <a href="https://acg.gamer.com.tw/acgDetail.php?s=12032" target="_blank" rel="noopener noreferrer">Visitar referencia ↗</a>
+          </article>
+          <article class="source-card" data-category="history">
+            <span class="source-type">REFERENCIA · TAIWÁN</span>
+            <h3>Wasabii · mención histórica</h3>
+            <p>Noticia antigua que enlazaba actividades de la edición taiwanesa de Mini Fighter Online.</p>
+            <a href="https://gvo.wasabii.com.tw/notice/noticeContent.aspx?K=12023&T=2" target="_blank" rel="noopener noreferrer">Visitar referencia ↗</a>
+          </article>
+        </div>
+
+        <div class="source-caveat">
+          <strong>Qué no se verificó directamente</strong>
+          <p>
+            No abrimos ni ejecutamos los adjuntos, bases de datos, clientes, launchers o DLL.
+            Su disponibilidad puede cambiar y varios enlaces permanecen ocultos hasta iniciar
+            sesión. La presencia de un archivo en un foro no demuestra que sea seguro ni completo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="github">
+      <div class="container github-grid">
+        <div>
+          <p class="eyebrow">PUBLICAR ESTA GUÍA</p>
+          <h2>Subir el sitio a GitHub Pages</h2>
+          <p>
+            Los archivos son estáticos y no requieren Node.js ni compilación. Descomprime el
+            ZIP, crea un repositorio y sube el contenido de la carpeta.
+          </p>
+        </div>
+        <ol class="publish-steps">
+          <li><span>1</span><div><strong>Crea un repositorio</strong><p>Ejemplo: <code>mini-fighter-local-guide</code>.</p></div></li>
+          <li><span>2</span><div><strong>Sube los archivos</strong><p><code>index.html</code>, <code>styles.css</code>, <code>app.js</code> y <code>README.md</code>.</p></div></li>
+          <li><span>3</span><div><strong>Abre Settings → Pages</strong><p>Selecciona “Deploy from a branch”.</p></div></li>
+          <li><span>4</span><div><strong>Elige main / root</strong><p>Guarda y espera a que GitHub publique la URL.</p></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="brand brand--footer">
+        <span class="brand-burst">MF</span>
+        <span><strong>LOCAL LAB</strong><small>Guía comunitaria no oficial</small></span>
+      </div>
+      <p>
+        Diseño original inspirado en la energía visual de portales asiáticos de juegos 2D
+        de la época. No utiliza el logotipo oficial ni assets propietarios.
+      </p>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite">Copiado</div>
+  <script src="app.js"></script>
+</body>
+</html>
